@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>印刷トラブルQRガイド</title>
+<style>
+:root{color-scheme:light;--ink:#152e46;--blue:#175a93;--muted:#475e72;--line:#cbdce9;--light:#edf6ff;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:#eaf1f7;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans",Meiryo,sans-serif}
+.shell{max-width:500px;min-height:100vh;margin:auto;background:var(--paper);padding:0 clamp(18px,5vw,30px);display:flex;flex-direction:column}
+header{padding:22px 0 16px;border-bottom:1px solid var(--line)}
+header a{color:var(--blue);font-weight:800;text-decoration:none}
+main{padding:24px 0 32px;flex:1}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,6vw,32px);line-height:1.35;letter-spacing:-.025em}
+h2{font-size:17px;line-height:1.45}
+p{margin-top:8px}
+.intro{color:var(--muted);margin-bottom:18px}
+.cards,.actions{display:grid;gap:10px;margin-top:20px}
+.card,.button{display:flex;align-items:center;min-height:52px;padding:12px 15px;border:1px solid var(--line);border-radius:13px;color:var(--ink);background:var(--paper);text-decoration:none;font-weight:750}
+.card{justify-content:space-between;gap:10px}
+.card:hover,.button:hover{background:var(--light)}
+.card span{display:block}
+.card small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+.chevron{width:8px;height:8px;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(-45deg);margin-right:4px;flex:none}
+.button{justify-content:center;color:var(--blue);text-align:center}
+.primary,.primary:hover{background:var(--blue);border-color:var(--blue);color:white}
+.text-link,.back{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);text-underline-offset:4px}
+.back{margin:-10px 0 12px}
+a:focus-visible{outline:3px solid #226eb2;outline-offset:3px}
+.steps{padding:0;list-style:none;counter-reset:steps;display:grid;gap:10px;margin:16px 0}
+.steps li{counter-increment:steps;display:grid;grid-template-columns:29px 1fr;gap:10px;border:1px solid var(--line);border-radius:13px;padding:14px}
+.steps li::before{content:counter(steps);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#dceeff;color:#134b78;font-weight:800}
+.steps p{margin-top:4px;color:var(--muted)}
+figure{margin:18px 0;background:var(--light);padding:14px;border-radius:15px}
+.mock{max-width:290px;margin:auto;border:1px solid #9eb9d0;border-radius:12px;overflow:hidden;background:white;font-size:14px}
+.mock strong,.mock span{display:block;padding:7px 12px}
+.mock strong{background:#dceeff}
+.mock .target{border:2px solid var(--blue);margin:5px;border-radius:7px;font-weight:800;color:#124c7d}
+figcaption{font-size:13px;text-align:center;color:var(--muted);margin-top:7px}
+.note{background:var(--light);padding:14px 16px;border-radius:13px;margin-top:16px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:14px 0 20px}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><a href="#home">印刷トラブルQRガイド</a></header>
+<main id="screen"><noscript>ガイドを使うには、ブラウザでJavaScriptを有効にしてください。</noscript></main>
+<footer>京都産業大学 ロビープリンタ向け · 授業用プロトタイプ</footer>
+</div>
+<script>
+const official = 'https://www.kyoto-su.ac.jp/ccinfo/use_network/internet_print/index.html';
+const campusWifi = 'https://www.kyoto-su.ac.jp/ccinfo/use_network/internet_spot/';
+const info = 'https://www.kyoto-su.ac.jp/ccinfo/';
+const groups = [
+  ['connect', '接続・アプリ', 'Wi-Fi、プリンタが見つからない、初期設定'],
+  ['settings', '印刷設定', '用紙サイズ、枚数、両面、カラー'],
+  ['output', '印刷が出ない', '文書やユーザーID、学生証の反応'],
+  ['machine', '用紙・故障・混雑', '紙がない、紙詰まり、エラー、待ち時間'],
+];
+const guides = {
+  wifi: ['connect', 'Wi-Fiにつながらない', ['スマホのWi-Fi設定', 'KSU-WiFi', '接続状態を確認'],
+    ['KSU-WiFiを選ぶ', '端末のWi-Fi設定を開き、KSU-WiFiに接続します。'],
+    ['接続できたか確認する', 'ネットに接続できたら、印刷アプリに戻ります。ログインや接続設定で止まる場合は、大学のWi-Fi案内を参照してください。'], campusWifi],
+  discover: ['connect', 'プリンタが見つからない', ['RICOH カンタン入出力', 'IPアドレス／ホスト名で追加', '本体ラベルのホスト名で検索'],
+    ['Wi-Fiの接続先を確認する', '印刷に使う端末をKSU-WiFiにつなぎます。'],
+    ['プリンタが登録されているか確認する', '「カンタン入出力」の機器一覧で、本体ラベルのホスト名と一致するプリンタを探します。'],
+    ['一覧になければ端末の初期設定へ', 'プリンタがまだ登録されていない可能性があります。お使いの端末を選んで、追加方法を確認してください。', ['iphone', 'android']]],
+  iphone: ['connect', 'iPhone・iPadの初期設定', ['RICOH カンタン入出力', '機器を追加', 'IPアドレス／ホスト名で追加'],
+    ['アプリを準備する', 'KSU-WiFiに接続し、「RICOH カンタン入出力」をインストールして開きます。'],
+    ['本体のホスト名で登録する', '「機器を追加」から「IPアドレス／ホスト名で追加」を選びます。本体のラベルにあるホスト名を入力して検索し、「登録」を押します。'],
+    ['ユーザー認証をオンにする', 'アプリの「認証設定」でユーザー認証をオンにして、POSTのIDとパスワードを入力します。']],
+  android: ['connect', 'Androidの初期設定', ['RICOH カンタン入出力', '機器を追加', 'IPアドレス／ホスト名で追加'],
+    ['アプリを準備する', 'KSU-WiFiに接続し、「RICOH カンタン入出力」をインストールして開きます。'],
+    ['本体のホスト名で追加する', '「機器を追加」から「IPアドレス／ホスト名で追加」を選びます。本体ラベルのホスト名で検索し、機器を選んで「機器を追加」を押します。'],
+    ['ユーザー認証を有効にする', '「認証設定」で「有効にする」にチェックし、POSTのIDとパスワードを入力します。']],
+  auth: ['connect', 'アプリで認証できない', ['認証設定', 'ユーザー認証', 'オン／有効にする'],
+    ['認証設定を開く', 'iPhone・iPadではユーザー認証をオンにし、Androidでは「有効にする」にチェックします。'],
+    ['入力した情報を確認する', 'カンタン入出力の認証設定で、POSTのIDとパスワードを確認します。入力しても進めない場合は相談先へ進みます。']],
+  usb: ['connect', 'USBメモリが反応しない', null,
+    ['端末でファイルを開く', 'スマホやパソコンで印刷したいファイルを開けるか確認します。'],
+    ['Wi-Fi経由の印刷を試す', '大学の端末別案内に沿って、KSU-WiFiから印刷します。']],
+  print: ['settings', 'スマホから印刷する方法が分からない', ['ファイルを開く', '共有から「カンタン入出力」', 'アプリで「印刷」'],
+    ['ファイルをアプリで開く', '印刷したいファイルの「共有」から「カンタン入出力」を選びます。iPhoneで一覧にない場合は「その他」を開きます。'],
+    ['アプリで印刷データを送る', '「印刷」を開き、使うプリンタのホスト名を確認して「スタート」を押します。'],
+    ['プリンタ本体で印刷する', '学生証をかざしてログインし、文書を選んで本体画面の「スタート」を押します。']],
+  layout: ['settings', '用紙サイズ・枚数を変えたい', ['印刷設定', '用紙サイズ・部数', 'プレビューを確認'],
+    ['印刷画面を開く', 'カンタン入出力の印刷画面で「用紙サイズ」と「印刷部数」を確認します。'],
+    ['プレビューと用紙を確かめる', '文字が切れていないか、選んだサイズの用紙を用意しているか確認して送信します。']],
+  duplex: ['settings', '両面・ページ集約で印刷したい', ['印刷設定', '両面／1枚あたりのページ数', '端末によって表示が異なります'],
+    ['印刷設定を開く', 'カンタン入出力の印刷画面で「片面／両面」や「集約」を確認します。項目の表示は端末によって異なります。'],
+    ['設定が見つからない場合', '端末とプリンタの組み合わせを伝え、相談先で対応する印刷方法を確認します。']],
+  color: ['settings', 'カラーで印刷したい', null,
+    ['カラーが必要か確認する', 'ロビープリンタはモノクロ印刷です。'],
+    ['カラーが必要なら相談する', '利用できる設備を情報センターに確認してください。']],
+  job: ['output', '送った文書が表示されない', ['本体の文書一覧', '右上の更新ボタン', '送信したファイル名を確認'],
+    ['送信先を確認する', '端末で選んだプリンタと、目の前の機器が合っているか確認します。'],
+    ['本体に文書があるか確認する', '学生証でログインし、右上の「更新」を押します。ファイルが表示されたら選んで、本体の「スタート」を押します。']],
+  user: ['output', 'ユーザーIDが表示されない', ['プリンタ本体', '学生証の読み取り部', '本体の表示を確認'],
+    ['学生証を読み取り部にかざす', '本体の読み取り位置の表示を確認し、画面が切り替わるか見ます。'],
+    ['どの画面で止まるか確認する', '端末側の初期設定で止まる場合は端末別の公式手順を確認します。読み取り後も本体にIDが出ない場合は相談先に進みます。']],
+  card: ['output', '学生証が反応しない・手元にない', null,
+    ['学生証がある場合はかざし直す', '本体の読み取り位置を確認し、学生証をかざして画面の変化を見ます。'],
+    ['本体画面でログインする', '本体に手入力のログイン項目が表示されていれば、POSTのIDとパスワードでログインします。進めない場合は相談先へ進みます。']],
+  paper: ['machine', '用紙がない・入れ方が分からない', ['プリンタ本体', '手差しトレイ', '本体の給紙表示を確認'],
+    ['印刷用紙を用意する', 'ロビープリンタの用紙は利用者が用意します。設定に合うサイズを準備します。'],
+    ['本体の給紙表示を確認する', '掲示や本体の表示を見て、指定されたトレイにセットします。']],
+  error: ['machine', '紙詰まり・エラーが出ている', ['プリンタ本体', 'エラー表示', '内容を書き留める'],
+    ['エラー表示を確認する', '本体画面のメッセージとプリンタ名を控えます。'],
+    ['10号館3階の情報センターへ行く', 'メモしたエラーメッセージとプリンタ名を窓口で伝えてください。']],
+  queue: ['machine', '混んでいる・使用停止中', null,
+    ['別の設置場所を探す', '大学のロビープリンタ案内で、近くにある機器を探します。'],
+    ['移動先のプリンタを選び直す', '送信先が移動先の機器と合っているか確認してから印刷します。']],
+};
+const screen = document.querySelector('#screen');
+const button = (label, href, primary = false) =>
+  `<a class="button${primary ? ' primary' : ''}" href="${href}">${label}</a>`;
+const choiceCard = (label, href, detail = '') =>
+  `<a class="card" href="${href}"><span>${label}${detail ? `<small>${detail}</small>` : ''}</span><span class="chevron" aria-hidden="true"></span></a>`;
+const back = (label, href) => `<a class="back" href="${href}">${label}</a>`;
+const actions = (...links) => `<div class="actions">${links.join('')}</div>`;
+
+function render() {
+  const [page, id] = location.hash.slice(1).split('/');
+  const group = groups.find(([key]) => key === id);
+  const guide = Object.hasOwn(guides, id) ? guides[id] : null;
+  if (page === 'category' && group) {
+    screen.innerHTML = back('困りごと一覧', '#home') + `<h1>${group[1]}</h1><p class="intro">今の状態に近いものを選んでください。</p>
+      <nav class="cards" aria-label="症状">${Object.entries(guides).filter(([, entry]) => entry[0] === id).map(([key, entry]) => choiceCard(entry[1], '#guide/' + key)).join('')}</nav>
+      <p><a class="text-link" href="#support">当てはまらないときは相談先へ</a></p>`;
+  } else if (page === 'guide' && guide) {
+    const [category, title, visual, ...steps] = guide;
+    const reference = typeof steps.at(-1) === 'string' ? steps.pop() : official;
+    const diagram = visual ? `<figure><div class="mock"><strong>${visual[0]}</strong><span class="target">${visual[1]}</span><span>${visual[2]}</span></div><figcaption>確認箇所のイメージ</figcaption></figure>` : '';
+    screen.innerHTML = back('症状の一覧', '#category/' + category) + `<h1>${title}</h1>${diagram}
+      <ol class="steps">${steps.map(([heading, body, related]) => `<li><div><h2>${heading}</h2><p>${body}</p>
+        ${related ? actions(...related.map(key => button(guides[key][1], '#guide/' + key))) : ''}</div></li>`).join('')}</ol>
+      <a class="text-link" href="${reference}">大学の公式手順を見る</a>
+      <div class="note"><h2>解決しましたか？</h2>${actions(button('解決した', '#done', true), button('まだ解決しない', '#support/' + id))}</div>`;
+  } else if (page === 'support') {
+    screen.innerHTML = back(guide ? '手順に戻る' : '困りごと一覧', guide ? '#guide/' + id : '#home') +
+      `<h1>相談先</h1><div class="note"><h2>情報センター（10号館3階）</h2><p>プリンタの設置場所・機器名、使っている端末、表示されたエラーや止まった操作を伝えてください。</p>${guide ? `<p><strong>選んだ症状</strong>　${guide[1]}</p>` : ''}</div>` +
+      actions(button('情報センターの案内を見る', info, true), button('困りごと一覧へ', '#home'));
+  } else if (page === 'done') {
+    screen.innerHTML = '<h1>解決しました</h1><p>引き続き印刷をご利用ください。</p>' + actions(button('困りごと一覧へ', '#home', true));
+  } else {
+    screen.innerHTML = `<h1>どこで困っていますか？</h1><p class="intro">近い項目を選ぶと、確認する手順が分かります。</p>
+      <nav class="cards" aria-label="困りごとの種類">${groups.map(([key, name, detail]) => choiceCard(name, '#category/' + key, detail)).join('')}</nav>
+      <p><a class="text-link" href="#support">相談先を見る</a></p>`;
+  }
+  const heading = screen.querySelector('h1');
+  heading.tabIndex = -1;
+  heading.focus({preventScroll: true});
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
